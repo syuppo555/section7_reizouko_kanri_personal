@@ -35,12 +35,11 @@
 2. `.env.local` を作成
 3. Firebase の値を設定する
 
-```bash
 cp .env.example .env.local
 
-## ディレクトリ構成
 
-.
-├── frontend/     # Next.js プロジェクト
-├── backend/      # FastAPI プロジェクト
-└── README.md
+## ディレクトリ構成
+.  
+├── frontend/ # Next.js プロジェクト  
+├── backend/ # FastAPI プロジェクト  
+└── README.md  
