@@ -29,6 +29,15 @@
 - データベース: PostgreSQL
 - インフラ・開発環境: Docker
 
+## 環境変数の設定
+
+1. `.env.example` をコピー
+2. `.env.local` を作成
+3. Firebase の値を設定する
+
+```bash
+cp .env.example .env.local
+
 ## ディレクトリ構成
 
 .
