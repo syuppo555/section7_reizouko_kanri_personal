@@ -4,6 +4,7 @@ from sqlalchemy import select
 from app.db import get_db
 from app.models.item import Item
 from app.schemas.item import ItemCreate, ItemUpdate, ItemOut
+from app.deps.auth import get_current_user
 
 router = APIRouter(prefix="/items", tags=["items"])
 
@@ -29,7 +30,7 @@ async def get_item(item_id: int, db: AsyncSession = Depends(get_db)):
     return item
 
 @router.patch("/{item_id}", response_model=ItemOut)
-async def update_item(item_id: int, payload: ItemUpdate, db: AsyncSession = Depends(get_db)):
+async def update_item(item_id: int, payload: ItemUpdate, db: AsyncSession = Depends(get_db),user: dict = Depends(get_current_user), ):
     result = await db.execute(select(Item).where(Item.id == item_id))
     item = result.scalar_one_or_none()
     if not item:
@@ -44,7 +45,7 @@ async def update_item(item_id: int, payload: ItemUpdate, db: AsyncSession = Depe
     return item
 
 @router.delete("/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_item(item_id: int, db: AsyncSession = Depends(get_db)):
+async def delete_item(item_id: int, db: AsyncSession = Depends(get_db),user: dict = Depends(get_current_user), ):
     result = await db.execute(select(Item).where(Item.id == item_id))
     item = result.scalar_one_or_none()
     if not item:
